@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xinyu Wei · Yale University</title>
+<meta name="description" content="Xinyu Wei — Ph.D. student in Biomedical Informatics & Data Science at Yale. Clinical AI agents, large language models, and recursive self-improvement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6573;
+    --line: #e3e7ec;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #00356b;      /* Yale blue */
+    --accent-soft: #e8eef6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 28px 40px;
+          display: grid; grid-template-columns: 260px 1fr; gap: 64px; }
+
+  /* ---------- sidebar ---------- */
+  aside { position: sticky; top: 48px; align-self: start; }
+  .avatar {
+    width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
+    display: grid; place-items: center; background: var(--accent); color: #fff;
+    font: 600 48px/1 "Source Serif 4", Georgia, serif; letter-spacing: 1px;
+    margin-bottom: 22px;
+  }
+  h1 { font: 600 30px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 6px; }
+  .role { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
+  .links { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .links li { margin: 6px 0; }
+  .links a { display: inline-flex; gap: 8px; align-items: center; }
+  .links svg { width: 16px; height: 16px; flex: none; }
+  nav.toc { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line);
+            font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+  nav.toc a { color: var(--muted); }
+  nav.toc a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- main ---------- */
+  section { margin-bottom: 52px; scroll-margin-top: 24px; }
+  h2 { font: 600 22px/1.3 "Source Serif 4", Georgia, serif; margin: 0 0 18px;
+       padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 17px; }
+  .callout { background: var(--accent-soft); border-left: 3px solid var(--accent);
+             padding: 12px 16px; border-radius: 4px; font-size: 15px; }
+
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 6px 0; }
+  .date { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 2px; }
+
+  .pub { margin-bottom: 22px; }
+  .pub .title { font-weight: 600; }
+  .pub .authors, .pub .venue { font-size: 15px; color: var(--muted); }
+  .pub .authors b { color: var(--ink); }
+  .pub .venue i { color: var(--ink); }
+  .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12.5px; font-weight: 500; padding: 2px 9px; border-radius: 999px;
+         border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  a.tag:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .tag.hl { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px 22px; margin-bottom: 16px; }
+  .proj-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .proj h3 { font-size: 17px; margin: 0; }
+  .proj .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .proj .sub { color: var(--muted); font-size: 14.5px; font-style: italic; margin: 2px 0 10px; }
+  .proj ul { margin: 0; padding-left: 20px; }
+  .proj li { margin: 4px 0; font-size: 15px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 12px; }
+  .stat { background: var(--accent-soft); border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+  .stat b { display: block; font-size: 18px; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .rows li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0;
+             border-bottom: 1px dashed var(--line); }
+  .rows li > span:first-child { flex: 1; min-width: 0; }
+  .rows li:last-child { border-bottom: 0; }
+  .rows .r { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .rows .d { color: var(--muted); font-size: 14.5px; display: block; }
+
+  footer { grid-column: 1 / -1; color: var(--muted); font-size: 13px; text-align: center;
+           border-top: 1px solid var(--line); padding-top: 20px; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 820px) {
+    .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+    aside { position: static; text-align: center; }
+    .avatar { margin: 0 auto 18px; width: 120px; height: 120px; font-size: 40px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+    nav.toc { display: none; }
+    .news li { grid-template-columns: 70px 1fr; }
+    .rows li { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside>
+    <!-- To use a photo: put photo.jpg next to this file and replace the div below with
+         <img class="avatar" src="photo.jpg" alt="Xinyu Wei"> -->
+    <img class="avatar" src="photo.jpg" alt="Xinyu Wei">
+    <h1>Xinyu Wei</h1>
+    <p class="role">Ph.D. Student<br>Biomedical Informatics &amp; Data Science<br>Yale University</p>
+    <ul class="links">
+      <li><a href="mailto:xinyu.wei@yale.edu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        xinyu.wei@yale.edu</a></li>
+      <li><a href="Xinyu_Wei_CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        CV (PDF)</a></li>
+      <!-- Add more when ready, e.g.:
+      <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li>
+      <li><a href="https://github.com/XXXX">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/XXXX">LinkedIn</a></li>
+      -->
+    </ul>
+    <nav class="toc">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#research">Research</a>
+      <a href="#talks">Talks &amp; Service</a>
+      <a href="#education">Education</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p class="lead">I am a Ph.D. student in the Department of Biomedical Informatics &amp; Data Science at Yale University, advised by
+        Prof. Hua Xu and Prof. Yong-Hui Jiang, and a member of the Clinical NLP Lab.</p>
+      <p>My research focuses on <b>clinical AI agents</b>, <b>large language models</b>, and <b>recursive self-improvement</b>.
+        I build evaluation frameworks for scientific and clinical reasoning, and I study LLM-based deep clinical phenotyping
+        for precision diagnosis, with a focus on autism and other neurodevelopmental disorders.</p>
+      <p>Before Yale, I trained in computational biology and population genomics at the Chinese Academy of Sciences,
+        working on ancient mitochondrial genomes.</p>
+      <p class="callout">I am looking for <b>research internships for Summer 2027</b> in clinical AI, medical LLMs, and agent evaluation.
+        Feel free to reach out by email.</p>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><span class="date">Nov 2026</span><span>Passed my Ph.D. qualifying examination.</span></li>
+        <li><span class="date">Nov 2026</span><span>Gave an invited talk on SciAgentArena at the ACL SIG-FinTech × The Fin AI Webinar Series.</span></li>
+        <li><span class="date">2026</span><span>Completed the first major revision of <i>Benchmarking AI Agents for Addressing Scientific Challenges Across Scales</i> (submitted to <i>Nature</i>).</span></li>
+        <li><span class="date">Jun 2026</span><span>Released the SciAgentArena preprint and <a href="https://sciagentarena.github.io">benchmark website</a>.</span></li>
+        <li><span class="date">Aug 2025</span><span>Started my Ph.D. at Yale University.</span></li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <p style="font-size:14px;color:var(--muted)">* Equal contribution</p>
+
+      <div class="pub">
+        <div class="title">Benchmarking AI Agents for Addressing Scientific Challenges Across Scales</div>
+        <div class="authors">T. Liu*, …, <b>X. Wei</b>*, et al.</div>
+        <div class="venue"><i>arXiv:2606.12736</i>, 2026. Submitted to <i>Nature</i> (first major revision completed and resubmitted).</div>
+        <div class="tags">
+          <span class="tag hl">Co-first author · EHR domain lead</span>
+          <a class="tag" href="https://arxiv.org/abs/2606.12736">arXiv</a>
+          <a class="tag" href="https://sciagentarena.github.io">Website</a>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="title">Advancing AI Research Assistants with Expert-Involved Learning</div>
+        <div class="authors">T. Liu, S. Han, H. Wang, …, <b>X. Wei</b>, et al.</div>
+        <div class="venue"><i>arXiv:2505.04638</i>, 2025.</div>
+        <div class="tags"><a class="tag" href="https://arxiv.org/abs/2505.04638">arXiv</a></div>
+      </div>
+
+      <div class="pub">
+        <div class="title">Neolithic to Bronze Age Human Maternal Genetic History in Yunnan, China</div>
+        <div class="authors"><b>X. Wei</b>, M. Zhang, R. Min, et al.</div>
+        <div class="venue"><i>Journal of Genetics and Genomics</i>, 2025.</div>
+        <div class="tags"><span class="tag hl">First author</span></div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+
+      <div class="proj">
+        <div class="proj-head"><h3>SciAgentArena: Benchmarking Scientific and Clinical AI Agents</h3><span class="when">2025 – Present</span></div>
+        <div class="sub">Co-first author and EHR domain lead</div>
+        <div class="stats">
+          <div class="stat"><b>198</b>tasks, 5 domains</div>
+          <div class="stat"><b>18</b>LLMs / agents</div>
+          <div class="stat"><b>505</b>patient cases (EHR)</div>
+        </div>
+        <ul>
+          <li>Led the EHR domain end to end and contributed to the shared evaluation framework and cross-domain research.</li>
+          <li>Designed clinical tasks and ground-truth evaluation protocols covering FHIR workflows, stepwise clinical decisions,
+            rare disease diagnosis, and drug recommendation.</li>
+          <li>Evaluated six LLMs/agents with action-level and medication-level F1, revealing a large gap between structured
+            workflows (best F1 = 0.855 on 435 cases) and drug recommendation (best F1 = 0.311).</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Recursive Self-Improvement for Biomedical Agents</h3><span class="when">2026 – Present</span></div>
+        <div class="sub">Ongoing; targeting ICML 2027</div>
+        <ul>
+          <li>Building on MedicalRSI (<a href="https://arxiv.org/abs/2611.26806">arXiv:2611.26806</a>), studying how jointly optimizing a task solver and a
+            learnable harness improver (skills, tools, memory) can extend recursive self-improvement to broader biomedical research.</li>
+          <li>Designing biology-focused tasks and evaluation protocols that measure iterative gains and agents' ability to improve
+            their own improvement strategies from execution feedback.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>LLM-Based Autism Diagnosis and Deep Clinical Phenotyping</h3><span class="when">2025 – Present</span></div>
+        <div class="sub">Ph.D. research · with Hua Xu and Yong-Hui Jiang</div>
+        <ul>
+          <li>LLM-based phenotyping and diagnostic reasoning over longitudinal EHRs, clinical notes, and pediatric developmental
+            evaluation reports for autism spectrum disorder (ASD).</li>
+          <li>Clinical NLP pipelines that extract diagnostic findings, behavioral and developmental features, and standardized
+            assessment scores from unstructured reports.</li>
+          <li>Retrospective cohorts and validation protocols for phenotype extraction and ASD diagnosis, linked to downstream
+            genotype–phenotype analyses.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Computational Biology and Population Genomics</h3><span class="when">2022 – 2025</span></div>
+        <div class="sub">Chinese Academy of Sciences (IVPP)</div>
+        <ul>
+          <li>Led mitochondrial genome analyses of ancient Southwest Chinese populations (152 mitochondrial genomes from 17 sites),
+            resulting in a first-author paper in <i>Journal of Genetics and Genomics</i>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="talks">
+      <h2>Talks &amp; Service</h2>
+      <ul class="rows">
+        <li><span><b>Benchmarking AI Agents for Addressing Scientific Challenges Across Scales</b>
+          <span class="d">Invited talk, ACL SIG-FinTech × The Fin AI Webinar Series</span></span><span class="r">Nov 2026</span></li>
+        <li><span><b>Peer reviewer</b>
+          <span class="d">American Medical Informatics Association (AMIA); Workshop on Financial Technology and NLP (FinNLP)</span></span></li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><span><b>Yale University</b>
+          <span class="d">Ph.D., Biomedical Informatics &amp; Data Science · Qualifying exam passed Nov 2026</span></span><span class="r">2025 – Present</span></li>
+        <li><span><b>Chinese Academy of Sciences &amp; Northwest University</b>
+          <span class="d">Master's degree (joint training) · Computational biology and population genomics at IVPP</span></span><span class="r">2022 – 2025</span></li>
+        <li><span><b>Sichuan University</b>
+          <span class="d">Bachelor's degree · Computational biology and population genetics</span></span><span class="r">2018 – 2022</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>© 2026 Xinyu Wei · Last updated November 2026</footer>
+</div>
+</body>
+</html>
