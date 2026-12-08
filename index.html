@@ -34,10 +34,13 @@
   /* ---------- sidebar ---------- */
   aside { position: sticky; top: 48px; align-self: start; }
   .avatar {
-    width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
+    width: 104px; height: 104px; border-radius: 50%;
+    object-fit: cover; object-position: center 30%;
     display: grid; place-items: center; background: var(--accent); color: #fff;
-    font: 600 48px/1 "Source Serif 4", Georgia, serif; letter-spacing: 1px;
-    margin-bottom: 22px;
+    font: 600 36px/1 "Source Serif 4", Georgia, serif; letter-spacing: 1px;
+    border: 3px solid var(--card);
+    box-shadow: 0 0 0 1px var(--line), 0 2px 8px rgba(28, 36, 48, 0.08);
+    margin-bottom: 18px;
   }
   h1 { font: 600 30px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 6px; }
   .role { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
@@ -101,7 +104,7 @@
   @media (max-width: 820px) {
     .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
     aside { position: static; text-align: center; }
-    .avatar { margin: 0 auto 18px; width: 120px; height: 120px; font-size: 40px; }
+    .avatar { margin: 0 auto 16px; width: 88px; height: 88px; font-size: 30px; }
     .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
     nav.toc { display: none; }
     .news li { grid-template-columns: 70px 1fr; }
@@ -113,8 +116,7 @@
 <div class="wrap">
 
   <aside>
-    <!-- To use a photo: put photo.jpg next to this file and replace the div below with
-         <img class="avatar" src="photo.jpg" alt="Xinyu Wei"> -->
+    <!-- Profile photo: keep photo.jpg next to this file. A square, head-and-shoulders crop looks best. -->
     <img class="avatar" src="photo.jpg" alt="Xinyu Wei">
     <h1>Xinyu Wei</h1>
     <p class="role">Ph.D. Student<br>Biomedical Informatics &amp; Data Science<br>Yale University</p>
