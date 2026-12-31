@@ -34,13 +34,10 @@
   /* ---------- sidebar ---------- */
   aside { position: sticky; top: 48px; align-self: start; }
   .avatar {
-    width: 104px; height: 104px; border-radius: 50%;
-    object-fit: cover; object-position: center 30%;
+    width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
     display: grid; place-items: center; background: var(--accent); color: #fff;
-    font: 600 36px/1 "Source Serif 4", Georgia, serif; letter-spacing: 1px;
-    border: 3px solid var(--card);
-    box-shadow: 0 0 0 1px var(--line), 0 2px 8px rgba(28, 36, 48, 0.08);
-    margin-bottom: 18px;
+    font: 600 48px/1 "Source Serif 4", Georgia, serif; letter-spacing: 1px;
+    margin-bottom: 22px;
   }
   h1 { font: 600 30px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 6px; }
   .role { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
@@ -104,7 +101,7 @@
   @media (max-width: 820px) {
     .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
     aside { position: static; text-align: center; }
-    .avatar { margin: 0 auto 16px; width: 88px; height: 88px; font-size: 30px; }
+    .avatar { margin: 0 auto 18px; width: 120px; height: 120px; font-size: 40px; }
     .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
     nav.toc { display: none; }
     .news li { grid-template-columns: 70px 1fr; }
@@ -116,7 +113,8 @@
 <div class="wrap">
 
   <aside>
-    <!-- Profile photo: keep photo.jpg next to this file. A square, head-and-shoulders crop looks best. -->
+    <!-- To use a photo: put photo.jpg next to this file and replace the div below with
+         <img class="avatar" src="photo.jpg" alt="Xinyu Wei"> -->
     <img class="avatar" src="photo.jpg" alt="Xinyu Wei">
     <h1>Xinyu Wei</h1>
     <p class="role">Ph.D. Student<br>Biomedical Informatics &amp; Data Science<br>Yale University</p>
@@ -146,8 +144,7 @@
   <main>
     <section id="about">
       <h2>About</h2>
-      <p class="lead">I am a Ph.D. student in the Department of Biomedical Informatics &amp; Data Science at Yale University, advised by
-        Prof. Hua Xu and Prof. Yong-Hui Jiang, and a member of the Clinical NLP Lab.</p>
+      <p class="lead">I am a Ph.D. student in the Department of Biomedical Informatics &amp; Data Science at Yale University.</p>
       <p>My research focuses on <b>clinical AI agents</b>, <b>large language models</b>, and <b>recursive self-improvement</b>.
         I build evaluation frameworks for scientific and clinical reasoning, and I study LLM-based deep clinical phenotyping
         for precision diagnosis, with a focus on autism and other neurodevelopmental disorders.</p>
@@ -160,6 +157,7 @@
     <section id="news">
       <h2>News</h2>
       <ul class="news">
+        <li><span class="date">Dec 2026</span><span>Our systematic review of large language models in ophthalmology was accepted at <i>The Lancet Digital Health</i>.</span></li>
         <li><span class="date">Nov 2026</span><span>Passed my Ph.D. qualifying examination.</span></li>
         <li><span class="date">Nov 2026</span><span>Gave an invited talk on SciAgentArena at the ACL SIG-FinTech × The Fin AI Webinar Series.</span></li>
         <li><span class="date">2026</span><span>Completed the first major revision of <i>Benchmarking AI Agents for Addressing Scientific Challenges Across Scales</i> (submitted to <i>Nature</i>).</span></li>
@@ -181,6 +179,13 @@
           <a class="tag" href="https://arxiv.org/abs/2606.12736">arXiv</a>
           <a class="tag" href="https://sciagentarena.github.io">Website</a>
         </div>
+      </div>
+
+      <div class="pub">
+        <div class="title">How Far Have Large Language Models Advanced in Ophthalmology? A Systematic Review of Their Development and Clinical Evaluation</div>
+        <div class="authors">H. Kim, …, <b>X. Wei</b>, et al.</div>
+        <div class="venue"><i>The Lancet Digital Health</i> (accepted).</div>
+        <div class="tags"><span class="tag hl">The Lancet Digital Health</span></div>
       </div>
 
       <div class="pub">
@@ -231,7 +236,7 @@
 
       <div class="proj">
         <div class="proj-head"><h3>LLM-Based Autism Diagnosis and Deep Clinical Phenotyping</h3><span class="when">2025 – Present</span></div>
-        <div class="sub">Ph.D. research · with Hua Xu and Yong-Hui Jiang</div>
+        <div class="sub">Ph.D. research</div>
         <ul>
           <li>LLM-based phenotyping and diagnostic reasoning over longitudinal EHRs, clinical notes, and pediatric developmental
             evaluation reports for autism spectrum disorder (ASD).</li>
@@ -275,7 +280,7 @@
     </section>
   </main>
 
-  <footer>© 2026 Xinyu Wei · Last updated November 2026</footer>
+  <footer>© 2026 Xinyu Wei · Last updated December 2026</footer>
 </div>
 </body>
 </html>
